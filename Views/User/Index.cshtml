@@ -1,0 +1,64 @@
+@model List<Baitest.Models.User>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>User List</h2>
+        <a asp-controller="User" asp-action="Create" class="btn btn-primary">
+            Add User
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>BirthDate</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th width="150">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.FullName</td>
+                <td>@user.BirthDate.ToShortDateString()</td>
+                <td>@user.Email</td>
+                <td>@user.Phone</td>
+                <td>@user.Address</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@user.Id" method="post" style="display:inline">
+                        <button class="btn btn-danger btn-sm"
+                            onclick="return confirm('Bạn có chắc muốn xóa người dùng: @user.FullName ?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+
+    </table>
+
+    <nav>
+        <ul class="pagination justify-content-left">
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" href="/User/Index?page=@i">@i</a>
+                </li>
+            }
+
+        </ul>
+    </nav>
+
+</div>
